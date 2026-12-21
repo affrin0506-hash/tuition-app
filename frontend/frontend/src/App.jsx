@@ -1,122 +1,85 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+import { Routes, Route } from "react-router-dom";
 
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+
+import Dashboard from "./pages/Dashboard";
+import ClassList from "./pages/ClassList";
+import ClassDetail from "./pages/ClassDetail";
+import CreateClass from "./pages/CreateClass";
+import MyClasses from "./pages/MyClasses";
+import Receipt from "./pages/Receipt";
+import PaymentHistory from "./pages/PaymentHistory";
+import Upcoming from "./pages/Upcoming";
+import Previous from "./pages/Previous";
+import MyCourses from "./pages/MyCourses";
+import CourseStudents from "./pages/CourseStudents";
+import ScheduleSession from "./pages/ScheduleSession";
+import Attendance from "./pages/Attendance";
+import VideoRoom from "./pages/VideoRoom";
+import Profile from "./pages/Profile";
+import EditProfile from "./pages/EditProfile";
+import Admin from "./pages/Admin";
+import Terms from "./pages/Terms";
+import Privacy from "./pages/Privacy";
+import Refund from "./pages/Refund";
+import NotFound from "./pages/NotFound";
+
+export default function App() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="app min-h-screen flex flex-col bg-royal-950 text-slate-100">
 
-      <div className="ticks"></div>
+      {/* Global Navbar */}
+      <Navbar />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      {/* Main Content */}
+      <main className="main flex-1 w-full">
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        <Routes>
+          <Route path="/" element={<Dashboard />} />
+
+          <Route path="/classes" element={<ClassList />} />
+          <Route path="/classes/:id" element={<ClassDetail />} />
+          <Route path="/create-class" element={<CreateClass />} />
+          <Route path="/my-classes" element={<MyClasses />} />
+
+          <Route path="/receipt/:id" element={<Receipt />} />
+          <Route path="/payments" element={<PaymentHistory />} />
+
+          <Route path="/upcoming" element={<Upcoming />} />
+          <Route path="/previous" element={<Previous />} />
+
+          <Route path="/my-courses" element={<MyCourses />} />
+          <Route
+            path="/my-courses/:id/students"
+            element={<CourseStudents />}
+          />
+          <Route
+            path="/my-courses/:id/schedule"
+            element={<ScheduleSession />}
+          />
+
+          <Route path="/attendance" element={<Attendance />} />
+          <Route path="/room/:id" element={<VideoRoom />} />
+
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/profile/edit" element={<EditProfile />} />
+
+          <Route path="/admin" element={<Admin />} />
+
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/refund" element={<Refund />} />
+
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+
+      </main>
+
+      {/* Global Footer */}
+      <Footer />
+
+    </div>
+  );
 }
-
-export default App
