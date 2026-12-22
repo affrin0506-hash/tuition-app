@@ -15,7 +15,14 @@ export default function Navbar() {
 
   return (
     <nav className="navbar">
-      <span className="brand">🎓 Tuition App</span>
+      <div className="brand-wrap">
+        {loggedIn && (
+          <Link to="/profile" className="nav-avatar" title="My profile">
+            {user.name.charAt(0).toUpperCase()}
+          </Link>
+        )}
+        <span className="brand">Tuition App 🎓</span>
+      </div>
 
       {!loggedIn && (
         <>
@@ -47,8 +54,11 @@ export default function Navbar() {
           )}
 
           {role === "admin" && <Link to="/admin">Admin</Link>}
-          <Link to="/profile">Profile</Link>
-          <button className="nav-btn" onClick={logout}>Logout</button>
+
+          <button className="nav-logout" onClick={logout} title="Logout">
+            <span className="logout-icon">⎋</span>
+            <span>Logout</span>
+          </button>
         </>
       )}
     </nav>
