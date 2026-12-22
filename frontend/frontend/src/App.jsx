@@ -25,7 +25,7 @@ import Terms from "./pages/Terms";
 import Privacy from "./pages/Privacy";
 import Refund from "./pages/Refund";
 import NotFound from "./pages/NotFound";
-
+import Home from "./pages/Home";
 export default function App() {
   return (
     <div className="app min-h-screen flex flex-col bg-royal-950 text-slate-100">
@@ -37,7 +37,7 @@ export default function App() {
       <main className="main flex-1 w-full">
 
         <Routes>
-          <Route path="/" element={<Dashboard />} />
+       <Route path="/" element={<Home />} />
 
           <Route path="/classes" element={<ClassList />} />
           <Route path="/classes/:id" element={<ClassDetail />} />

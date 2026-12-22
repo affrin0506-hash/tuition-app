@@ -136,7 +136,7 @@ h2 { margin: 0 0 14px; font-size: 24px; }
 
 .footer {
   display: flex; justify-content: center; flex-wrap: wrap; gap: 22px;
-  padding: 28px 16px; margin-top: 0; background: var(--blue-dark);
+  padding: 10px 16px; margin-top: 0; background: var(--blue-dark);
   border-top: 3px solid var(--gold);
 }
 .footer a { color: var(--gold); text-decoration: none; font-size: 14px; }
@@ -146,4 +146,103 @@ h2 { margin: 0 0 14px; font-size: 24px; }
   .hero { padding: 28px 20px; }
   .hero h1 { font-size: 24px; }
   .navbar { padding: 10px 14px; }
+}
+
+.navbar a {
+  color: #fff !important;
+}
+
+.navbar a:visited,
+.navbar a:active,
+.navbar a:focus {
+  color: #fff !important;
+}
+
+.navbar a:hover {
+  color: var(--gold) !important;
+}
+.navbar a.profile-link {
+  background: #fff !important;
+  color: #1E3A8A !important;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  padding: 0;
+}
+
+.navbar a.profile-link:hover {
+  background: #E8EEFC !important;
+  color: #1E3A8A !important;
+}
+
+/* Landing */
+.feature-icon {
+  width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center;
+  font-size: 28px; background: var(--gold-light); margin-bottom: 12px;
+}
+.step-num {
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--blue); color: var(--gold); font-family: "Poppins", sans-serif;
+  font-weight: 700; margin-bottom: 10px;
+}
+.cta {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  background: linear-gradient(135deg, var(--blue-dark), var(--blue));
+  border-bottom: 4px solid var(--gold);
+  border-radius: 24px; padding: 28px 32px;
+}
+.cta .btn { background: var(--gold); color: var(--blue-dark); }
+.cta .btn:hover { background: #fff; }
+
+/* Video room */
+.room { display: grid; grid-template-columns: 1fr 320px; gap: 20px; align-items: start; }
+.stage { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.tile {
+  position: relative; display: grid; place-items: center; aspect-ratio: 16 / 10;
+  background: linear-gradient(135deg, var(--blue-dark), var(--blue));
+  border-radius: 16px; color: #fff;
+}
+.tile.main { grid-column: 1 / -1; aspect-ratio: 16 / 8; border-bottom: 4px solid var(--gold); }
+.tile-avatar {
+  width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--gold); color: var(--blue-dark); font-family: "Poppins", sans-serif;
+  font-size: 26px; font-weight: 700;
+}
+.tile-name {
+  position: absolute; left: 10px; bottom: 8px; font-size: 13px;
+  background: rgba(0, 0, 0, 0.35); padding: 2px 10px; border-radius: 999px;
+}
+.share-banner {
+  position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+  background: var(--gold); color: var(--blue-dark); font-weight: 700; font-size: 13px;
+  padding: 4px 14px; border-radius: 999px;
+}
+.controls { display: flex; justify-content: center; gap: 14px; margin-top: 18px; }
+.ctrl {
+  width: 54px; height: 54px; border-radius: 50%; border: 2px solid var(--blue);
+  background: #fff; font-size: 22px; cursor: pointer; transition: transform 0.15s;
+}
+.ctrl:hover { transform: translateY(-2px); }
+.ctrl.off { background: #FDE8E8; border-color: #b02a2a; }
+.ctrl.active { background: var(--gold-light); border-color: var(--gold); }
+.ctrl.leave { background: #b02a2a; border-color: #b02a2a; }
+
+.chat { display: flex; flex-direction: column; height: 460px; padding: 18px; }
+.messages { flex: 1; overflow-y: auto; display: grid; align-content: start; gap: 10px; margin: 8px 0 12px; }
+.msg { background: var(--blue-light); padding: 8px 12px; border-radius: 12px; display: grid; font-size: 14px; }
+.msg strong { color: var(--blue); font-size: 13px; }
+.chat-form { display: flex; gap: 8px; }
+.chat-form input {
+  flex: 1; min-width: 0; padding: 10px 12px; border: 2px solid #dfe7fa;
+  border-radius: 999px; font-family: inherit;
+}
+.chat-form input:focus { outline: none; border-color: var(--blue); }
+
+@media (max-width: 800px) {
+  .room { grid-template-columns: 1fr; }
+  .stage { grid-template-columns: repeat(2, 1fr); }
 }

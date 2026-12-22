@@ -6,7 +6,7 @@ export default function Navbar() {
     <nav className="navbar">
       <span className="brand">Tuition App</span>
       <Link to="/">Dashboard</Link>
-      <Link to="/classes">Courses</Link>
+      {/* <Link to="/classes">Courses</Link> */}
 
       {user.role === "student" && (
         <>
@@ -25,8 +25,9 @@ export default function Navbar() {
         </>
       )}
 
-      <Link to="/profile">Profile</Link>
-      {user.role === "admin" && <Link to="/admin">Admin</Link>}
+<Link to="/profile" className="profile-link">👤</Link>
+
+{user.role === "admin" && <Link to="/admin">Admin</Link>}
     </nav>
   );
 }
