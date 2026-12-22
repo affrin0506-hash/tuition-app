@@ -1,23 +1,35 @@
-const API = import.meta.env.VITE_API_URL;
+// Dummy version: no backend needed.
+// Data is kept in memory, so it resets when you refresh the page.
+
+let classes = [
+  { id: 1, title: "Maths Class 10", subject: "Maths", fee: 500, teacherName: "Meena R" },
+  { id: 2, title: "Science Class 9", subject: "Science", fee: 400, teacherName: "Suresh K" },
+  { id: 3, title: "English Spoken", subject: "English", fee: 300, teacherName: "Meena R" },
+];
+
+const wait = (ms = 300) => new Promise((r) => setTimeout(r, ms));
 
 export async function getClasses() {
-  const res = await fetch(`${API}/api/classes`);
-  if (!res.ok) throw new Error("Could not load classes");
-  return res.json();
+  await wait();
+  return [...classes];
 }
 
 export async function getClass(id) {
-  const res = await fetch(`${API}/api/classes/${id}`);
-  if (!res.ok) throw new Error("Class not found");
-  return res.json();
+  await wait();
+  const c = classes.find((x) => x.id === Number(id));
+  if (!c) throw new Error("Class not found");
+  return c;
 }
 
 export async function createClass(data) {
-  const res = await fetch(`${API}/api/classes`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
-  });
-  if (!res.ok) throw new Error("Could not create class");
-  return res.json();
+  await wait();
+  const c = {
+    id: classes.length + 1,
+    title: data.title,
+    subject: data.subject,
+    fee: Number(data.fee),
+    teacherName: "You",
+  };
+  classes.push(c);
+  return c;
 }
