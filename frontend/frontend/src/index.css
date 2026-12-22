@@ -246,3 +246,21 @@ h2 { margin: 0 0 14px; font-size: 24px; }
   .room { grid-template-columns: 1fr; }
   .stage { grid-template-columns: repeat(2, 1fr); }
 }
+
+.profile-head {
+  display: flex; align-items: center; gap: 18px;
+  background: linear-gradient(135deg, var(--blue-dark), var(--blue));
+  border-bottom: 4px solid var(--gold);
+  border-radius: 24px; padding: 28px; margin-bottom: 20px; box-shadow: var(--shadow);
+}
+.avatar {
+  width: 72px; height: 72px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--gold); color: var(--blue-dark);
+  font-family: "Poppins", sans-serif; font-size: 30px; font-weight: 700;
+}
+.detail {
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 12px 0; border-bottom: 1px solid #e9eefb;
+}
+.detail span { color: var(--text-soft); }
