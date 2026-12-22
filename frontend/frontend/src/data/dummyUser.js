@@ -1,7 +1,14 @@
-// Remove this file once login is built.
-// Change the role to "student", "teacher" or "admin" to test.
+import { getRole } from "./session";
+
+// Role now comes from the login tab (student / teacher).
+// For admin preview, run this in the browser console:
+// localStorage.setItem("demoRole", "admin")
 export const dummyUser = {
-  name: "Diwa",
-  email: "diwa@example.com",
-  role: "student",
+  get name() {
+    return getRole() === "teacher" ? "Diwa" : getRole() === "admin" ? "Admin" : "Affrin";
+  },
+  email: "affrin@example.com",
+  get role() {
+    return getRole();
+  },
 };
